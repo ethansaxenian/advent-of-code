@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 
 # [USAGE] arg "<file>"
-# [USAGE] flag "-t, --test"
-# [USAGE] flag "-p, --part <part>"
+# [USAGE] flag "-t --test"
+# [USAGE] flag "-p --part <part>" {
 # [USAGE]   choices "1" "2"
 # [USAGE]   default "1"
 # [USAGE] }

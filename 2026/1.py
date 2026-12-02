@@ -5,19 +5,19 @@ import util
 
 
 def part1(input: str) -> int:
-    d = Counter(map(int, input.splitlines()))
+    d = Counter(input.splitlines())
 
     nums = [k for k, _ in sorted(d.items(), reverse=True, key=lambda kv: kv[1])[:3]]
 
-    return math.prod(nums)
+    return math.prod(map(int, nums))
 
 
 def part2(input: str) -> int:
-    d = Counter(map(int, input.splitlines()))
+    d = Counter(input.splitlines())
 
     nums = [k for k, _ in sorted(d.items(), key=lambda kv: kv[1])[:3]]
 
-    return math.prod(nums)
+    return math.prod(map(int, nums))
 
 
 if __name__ == "__main__":

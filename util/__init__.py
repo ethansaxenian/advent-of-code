@@ -85,7 +85,7 @@ def run(
     duration = time.perf_counter_ns() - start
 
     if not args.test:
-        subprocess.run("pbcopy", input=str(answer).encode())
+        subprocess.run("pbcopy", input=str(answer).encode(), check=True)
 
     print(answer)
 

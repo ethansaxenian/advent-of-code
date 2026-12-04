@@ -50,7 +50,7 @@ def get_basin_size(loc):
     return basin_size
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     basins = []
 
     grid = setup_grid()

@@ -14,17 +14,17 @@ def advance(states, p1_turn):
             for b in [1, 2, 3]:
                 for c in [1, 2, 3]:
                     if p1_turn:
-                        new_p1 = (p1+a+b+c - 1) % 10 + 1
-                        if s1+new_p1 >= 21:
+                        new_p1 = (p1 + a + b + c - 1) % 10 + 1
+                        if s1 + new_p1 >= 21:
                             x += num_occurances
                         else:
-                            new_states[(new_p1, p2, s1+new_p1, s2)] += num_occurances
+                            new_states[(new_p1, p2, s1 + new_p1, s2)] += num_occurances
                     else:
-                        new_p2 = (p2+a+b+c - 1) % 10 + 1
-                        if s2+new_p2 >= 21:
+                        new_p2 = (p2 + a + b + c - 1) % 10 + 1
+                        if s2 + new_p2 >= 21:
                             x += num_occurances
                         else:
-                            new_states[(p1, new_p2, s1, s2+new_p2)] += num_occurances
+                            new_states[(p1, new_p2, s1, s2 + new_p2)] += num_occurances
     return new_states, x
 
 

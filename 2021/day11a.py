@@ -14,8 +14,8 @@ def get_neighbors(grid, x, y):
         for xi in range(-1, 2):
             if not (xi == 0 == yi):
                 try:
-                    if y+yi >= 0 and x+xi >= 0:
-                        neighbors.append(grid[y+yi][x+xi])
+                    if y + yi >= 0 and x + xi >= 0:
+                        neighbors.append(grid[y + yi][x + xi])
                 except IndexError:
                     continue
 

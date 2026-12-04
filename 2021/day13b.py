@@ -1,6 +1,6 @@
 from day13a import parse_input, do_folds, count_dots
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     coords, folds = parse_input()
     do_folds(coords, folds)
     xmax = max(coords, key=lambda pair: pair[0])[0] + 1

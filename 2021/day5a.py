@@ -35,6 +35,6 @@ def print_grid(grid):
         print("\n")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     grid = init_grid()
     print(calculate_overlaps(grid))

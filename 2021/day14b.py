@@ -18,12 +18,12 @@ def parse_input():
         return sequence, mapping
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sequence, mapping = parse_input()
     counts = defaultdict(int)
     letter_counts = defaultdict(int)
     for i in range(len(sequence) - 1):
-        counts[f"{sequence[i]}{sequence[i+1]}"] += 1
+        counts[f"{sequence[i]}{sequence[i + 1]}"] += 1
 
     for c in sequence:
         letter_counts[c] += 1
@@ -37,4 +37,7 @@ if __name__ == '__main__':
             counts[f"{x}{b}"] += i
             letter_counts[x] += i
 
-    print(max(letter_counts.items(), key=lambda pair: pair[1])[1] - min(letter_counts.items(), key=lambda pair: pair[1])[1])
+    print(
+        max(letter_counts.items(), key=lambda pair: pair[1])[1]
+        - min(letter_counts.items(), key=lambda pair: pair[1])[1]
+    )

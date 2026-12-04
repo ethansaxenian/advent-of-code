@@ -8,7 +8,7 @@ class Stream:
 
     def read(self, n=1):
         try:
-            x = self.s[self.i: self.i + n]
+            x = self.s[self.i : self.i + n]
         except IndexError:
             return None
         self.i += n
@@ -16,13 +16,15 @@ class Stream:
 
     def peek(self, n=1):
         try:
-            return self.s[self.i: self.i + n]
+            return self.s[self.i : self.i + n]
         except IndexError:
             return None
+
 
 hex = open("day16_input.txt", "r").readline().strip()
 
 b = bin(int(hex, 16))[2:].zfill(len(hex) * 4)
+
 
 def btoi(b):
     return int(b, 2)

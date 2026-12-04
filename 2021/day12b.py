@@ -39,5 +39,5 @@ dfs(graph, "start", [], paths, False)
 # print(paths)
 print(len(paths))
 for i, p in enumerate(paths):
-    if p in paths[i+1:]:
+    if p in paths[i + 1 :]:
         print(p)

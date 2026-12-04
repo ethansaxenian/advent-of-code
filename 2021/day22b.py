@@ -18,14 +18,23 @@ class Cube:
         return hash((*self.bounds(), self.on))
 
     def volume(self):
-        return (self.x2 - self.x1 + 1) * (self.y2 - self.y1 + 1) * (self.z2 - self.z1 + 1)
+        return (
+            (self.x2 - self.x1 + 1) * (self.y2 - self.y1 + 1) * (self.z2 - self.z1 + 1)
+        )
 
     def bounds(self):
         return self.x1, self.x2, self.y1, self.y2, self.z1, self.z2
 
     def calculate_intersect(self, other):
         x1, x2, y1, y2, z1, z2 = other.bounds()
-        if x1 > self.x2 or x2 < self.x1 or y1 > self.y2 or y2 < self.y1 or z1 > self.z2 or z2 < self.z1:
+        if (
+            x1 > self.x2
+            or x2 < self.x1
+            or y1 > self.y2
+            or y2 < self.y1
+            or z1 > self.z2
+            or z2 < self.z1
+        ):
             return None
 
         ix1 = max(x1, self.x1)

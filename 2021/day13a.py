@@ -1,5 +1,3 @@
-
-
 def parse_input():
     coords = []
     folds = []
@@ -27,13 +25,13 @@ def do_folds(coords, folds):
 def count_dots(coords):
     x = 0
     for i, pair in enumerate(coords):
-        if pair in coords[i+1:]:
+        if pair in coords[i + 1 :]:
             x += 1
 
     return len(coords) - x
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     coords, folds = parse_input()
     do_folds(coords, [folds[0]])
     print(count_dots(coords))

@@ -1,4 +1,3 @@
-
 def parse_input():
     draws = []
     boards = []
@@ -54,7 +53,7 @@ def score_board(board):
     return s
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     draws, boards = parse_input()
 
     for n in draws:

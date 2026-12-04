@@ -1,6 +1,8 @@
 lines = [l.strip().split() for l in open("day22_input.txt", "r").readlines()]
 
-grid = [[[False for _ in range(-50, 51)] for _ in range(-50, 51)] for _ in range(-50, 51)]
+grid = [
+    [[False for _ in range(-50, 51)] for _ in range(-50, 51)] for _ in range(-50, 51)
+]
 
 
 for d, cs in lines:

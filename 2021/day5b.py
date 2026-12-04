@@ -23,8 +23,8 @@ def init_grid():
                 xi = -1 if x0 > x1 else 1
                 yi = -1 if y0 > y1 else 1
 
-                for i in range(0, (x0-x1 if x0 > x1 else x1-x0) + 1):
-                    grid[y0 + i*yi][x0 + i*xi] += 1
+                for i in range(0, (x0 - x1 if x0 > x1 else x1 - x0) + 1):
+                    grid[y0 + i * yi][x0 + i * xi] += 1
     return grid
 
 
@@ -38,6 +38,6 @@ def calculate_overlaps(grid):
     return n
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     grid = init_grid()
     print(calculate_overlaps(grid))

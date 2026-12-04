@@ -35,7 +35,7 @@ def go(xinit, yinit):
 paths = []
 for x in range(1, xmax + 1):
     for y in range(ymin - 1, xmax):
-        if past_target_area(x, y, y-1):
+        if past_target_area(x, y, y - 1):
             continue
         path = go(x, y)
         if path is not None:

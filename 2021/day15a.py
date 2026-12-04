@@ -40,7 +40,10 @@ def get_min_dist(graph):
 
 with open("day15_input.txt", "r") as file:
     grid = [line.strip() for line in file.readlines()]
-    graph = [[Vertex(label=f"{x}X{y}Y", neighbors={}) for x in range(len(grid))] for y in range(len(grid))]
+    graph = [
+        [Vertex(label=f"{x}X{y}Y", neighbors={}) for x in range(len(grid))]
+        for y in range(len(grid))
+    ]
     for y in range(len(graph)):
         for x in range(len(graph)):
             v = graph[y][x]
@@ -92,7 +95,7 @@ path.reverse()
 risk = 0
 for i in range(len(path)):
     try:
-        risk += length(path[i], path[i+1])
+        risk += length(path[i], path[i + 1])
     except IndexError:
         continue
 

@@ -18,5 +18,5 @@ def count_fish(days):
     return len(fish)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print(count_fish(80))

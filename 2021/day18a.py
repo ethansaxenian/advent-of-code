@@ -26,7 +26,7 @@ def get_pair_indices(s, i):
         if s[x] == "]":
             depth -= 1
         if depth == 0:
-            return i+1, x-1
+            return i + 1, x - 1
 
 
 def get_next(s, i, direction):
@@ -109,7 +109,7 @@ def mag(l):
     if l.isnumeric():
         return int(l)
     i = get_mid(l)
-    left, right = l[1:i], l[i+1:-1]
+    left, right = l[1:i], l[i + 1 : -1]
     return 3 * mag(left) + 2 * mag(right)
 
 

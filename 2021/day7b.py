@@ -2,10 +2,10 @@ from day7a import get_input, calculate_fuel
 
 
 def add_to_n(n):
-    return n * (n+1) // 2
+    return n * (n + 1) // 2
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     crabs = get_input()
 
     sums = []

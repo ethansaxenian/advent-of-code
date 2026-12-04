@@ -49,23 +49,23 @@ n = 29599469991739
 
 @cache
 def process_digit(d, prev_z, i):
-	z = prev_z
-	x = (z % 26 + check[i]) == d
-	if check[i] <= 9:
-		z //= z_divs[i]  # will always be 26 here
-	if not x:
-		z = z * 26 + d + offsets[i]
+    z = prev_z
+    x = (z % 26 + check[i]) == d
+    if check[i] <= 9:
+        z //= z_divs[i]  # will always be 26 here
+    if not x:
+        z = z * 26 + d + offsets[i]
 
-	return z
+    return z
 
 
 def process_number(n):
-	z = 0
+    z = 0
 
-	for i, d in enumerate(n):
-		z = process_digit(int(d), z, i)
+    for i, d in enumerate(n):
+        z = process_digit(int(d), z, i)
 
-	return z
+    return z
 
 
 print(process_number("29599469991739"))

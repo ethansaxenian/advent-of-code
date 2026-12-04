@@ -11,6 +11,6 @@ def calculate_fuel(crabs, target_fn, fuel_modifier):
     return sum(fuel_modifier(abs(x - target)) for x in crabs)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     crabs = get_input()
     print(calculate_fuel(crabs, median, lambda x: x))

@@ -6,4 +6,4 @@ with open("day1_input.txt", "r") as file:
             n += 1
         prev = int(line)
 
-print(n-1)
+print(n - 1)

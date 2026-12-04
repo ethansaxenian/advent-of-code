@@ -1,9 +1,8 @@
 import copy
 
-
 SYMBOL_TO_BIT = {
     ".": "0",
-    "#": "1"
+    "#": "1",
 }
 
 
@@ -19,7 +18,17 @@ def add_blanks(grid, c):
 def get_output_pixel(grid, x, y, algorithm):
     try:
         sequence = ""
-        for xi, yi in [(-1, -1), (0, -1), (1, -1), (-1, 0), (0, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]:
+        for xi, yi in [
+            (-1, -1),
+            (0, -1),
+            (1, -1),
+            (-1, 0),
+            (0, 0),
+            (1, 0),
+            (-1, 1),
+            (0, 1),
+            (1, 1),
+        ]:
             sequence += SYMBOL_TO_BIT[grid[y + yi][x + xi]]
         return algorithm[int(sequence, 2)]
     except IndexError:
@@ -39,7 +48,7 @@ def enhance(grid, algorithm):
     return new_grid
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     with open("day20_input.txt", "r") as file:
         lines = [l.strip() for l in file.readlines()]
         algorithm = lines[0]

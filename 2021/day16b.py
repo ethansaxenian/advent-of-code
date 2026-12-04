@@ -9,7 +9,7 @@ class Stream:
 
     def read(self, n=1):
         try:
-            x = self.s[self.i: self.i + n]
+            x = self.s[self.i : self.i + n]
         except IndexError:
             return None
         self.i += n
@@ -17,7 +17,7 @@ class Stream:
 
     def peek(self, n=1):
         try:
-            return self.s[self.i: self.i + n]
+            return self.s[self.i : self.i + n]
         except IndexError:
             return None
 

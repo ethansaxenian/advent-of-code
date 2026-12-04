@@ -27,7 +27,7 @@ def do_insertions(sequence, mapping, iterations=1):
         for i, e in enumerate(old_sequence):
             new_sequence += e
             try:
-                new_sequence += mapping[f"{e}{old_sequence[i+1]}"]
+                new_sequence += mapping[f"{e}{old_sequence[i + 1]}"]
             except IndexError:
                 continue
 
@@ -36,7 +36,7 @@ def do_insertions(sequence, mapping, iterations=1):
     return new_sequence
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sequence, mapping = parse_input()
     new_sequence = do_insertions(sequence, mapping, 10)
     counts = Counter(new_sequence)

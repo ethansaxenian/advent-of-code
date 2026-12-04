@@ -12,8 +12,8 @@ def count_fish(days):
                     else:
                         new_nums[i] = 0
                 else:
-                    if nums[i+1] != -1:
-                        new_nums[i] = nums[i+1]
+                    if nums[i + 1] != -1:
+                        new_nums[i] = nums[i + 1]
                     else:
                         new_nums[i] = 0
 
@@ -25,5 +25,5 @@ def count_fish(days):
     return sum(nums)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print(count_fish(256))

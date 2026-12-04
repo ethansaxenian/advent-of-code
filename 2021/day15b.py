@@ -40,7 +40,9 @@ def get_min_dist(graph):
     return min(graph, key=lambda v: v.distance)
 
 
-grid = [list(map(int, line.strip())) for line in open("day15_input.txt", "r").readlines()]
+grid = [
+    list(map(int, line.strip())) for line in open("day15_input.txt", "r").readlines()
+]
 
 
 def wrap(x, i):
@@ -60,7 +62,10 @@ for i in range(1, 5):
         orig = line[:]
         grid.append(list(map(lambda x: wrap(x, i), orig)))
 
-graph = [[Vertex(label=f"{x}X{y}Y", neighbors={}) for x in range(len(grid))] for y in range(len(grid))]
+graph = [
+    [Vertex(label=f"{x}X{y}Y", neighbors={}) for x in range(len(grid))]
+    for y in range(len(grid))
+]
 for y in range(len(graph)):
     for x in range(len(graph)):
         v = graph[y][x]
@@ -113,7 +118,7 @@ path.reverse()
 risk = 0
 for i in range(len(path)):
     try:
-        risk += length(path[i], path[i+1])
+        risk += length(path[i], path[i + 1])
     except IndexError:
         continue
 

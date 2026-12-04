@@ -5,7 +5,7 @@ import util
 
 
 def part1(input: str) -> int:
-    points = map(lambda line: tuple(map(int, line.split(","))), input.splitlines())
+    points = (tuple(map(int, line.split(","))) for line in input.splitlines())
 
     m = -1
     for (x0, y0), (x1, y1) in itertools.combinations(points, 2):

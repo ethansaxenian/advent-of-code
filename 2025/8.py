@@ -25,21 +25,14 @@ def dfs(p: Point, graph: dict[Point, set[Point]]) -> set[Point]:
 
         vis.add(p)
 
-        for n in graph[p]:
-            q.append(n)
+        q.extend(graph[p])
     return vis
 
 
 def part1(input: str) -> int:
-    points = list(
-        map(
-            lambda line: cast(
-                Point,
-                tuple(map(int, line.split(","))),
-            ),
-            input.splitlines(),
-        )
-    )
+    points = [
+        cast(Point, tuple(map(int, line.split(",")))) for line in input.splitlines()
+    ]
 
     dists = {}
     for a, b in itertools.combinations(points, 2):
@@ -68,15 +61,9 @@ def part1(input: str) -> int:
 
 
 def part2(input: str) -> int:
-    points = list(
-        map(
-            lambda line: cast(
-                Point,
-                tuple(map(int, line.split(","))),
-            ),
-            input.splitlines(),
-        )
-    )
+    points = [
+        cast(Point, tuple(map(int, line.split(",")))) for line in input.splitlines()
+    ]
 
     dists: dict[tuple[Point, Point], float] = {}
     for a, b in itertools.combinations(points, 2):

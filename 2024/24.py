@@ -110,31 +110,31 @@ def graphviz(gates):
     print(f"""digraph G {{
     subgraph and {{
         node [style=filled,color=green];
-        {'; '.join(ands)};
+        {"; ".join(ands)};
     }}
     subgraph or {{
         node [style=filled,color=blue];
-        {'; '.join(ors)};
+        {"; ".join(ors)};
     }}
     subgraph xor {{
         node [style=filled,color=red];
-        {'; '.join(xors)};
+        {"; ".join(xors)};
     }}
     subgraph x {{
         edge [style=dotted];
-        {' -> '.join(f'x{i:02}' for i in range(45))};
+        {" -> ".join(f"x{i:02}" for i in range(45))};
     }}
     subgraph y {{
         edge [style=dotted];
-        {' -> '.join(f'y{i:02}' for i in range(45))};
+        {" -> ".join(f"y{i:02}" for i in range(45))};
     }}
     subgraph z {{
         edge [style=dotted];
-        {' -> '.join(f'z{i:02}' for i in range(45))};
+        {" -> ".join(f"z{i:02}" for i in range(45))};
     }}
     {"\n    ".join(edges)}
 }}""")
 
 
 if __name__ == "__main__":
-    util.run(24, part1, part2)
+    util.run(2024, 24, part1, part2)

@@ -41,4 +41,4 @@ def part2(input: str) -> str:
 
 
 if __name__ == "__main__":
-    util.run(23, part1, part2)
+    util.run(2024, 23, part1, part2)

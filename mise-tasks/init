@@ -33,7 +33,7 @@ def part2(input: str) -> int:
 
 
 if __name__ == \"__main__\":
-    util.run(${day}, ${year}, part1, part2)" > "$file"
+    util.run(${year}, ${day}, part1, part2)" > "$file"
 }
 
 function init_typescript {

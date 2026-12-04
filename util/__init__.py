@@ -62,8 +62,8 @@ def fetch_input(day: int, year: int) -> str:
 
 
 def run(
-    day: int,
     year: int,
+    day: int,
     part1: Callable[[str], str | int],
     part2: Callable[[str], str | int],
 ):

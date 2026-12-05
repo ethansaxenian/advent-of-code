@@ -1,7 +1,5 @@
 import re
 
-import util
-
 H, W = 103, 101
 
 
@@ -46,7 +44,3 @@ def part2(input: str) -> int:
             return i
 
         robots = new_robots
-
-
-if __name__ == "__main__":
-    util.run(2024, 14, part1, part2)

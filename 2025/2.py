@@ -1,7 +1,5 @@
 import re
 
-import util
-
 
 def part1(input: str) -> int:
     pattern = re.compile(r"^(.+)\1$")
@@ -26,7 +24,3 @@ def part2(input: str) -> int:
             if pattern.match(str(i)) is not None:
                 s += i
     return s
-
-
-if __name__ == "__main__":
-    util.run(2025, 2, part1, part2)

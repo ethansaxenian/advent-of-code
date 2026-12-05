@@ -2,8 +2,6 @@ import heapq
 import math
 from collections import defaultdict, deque
 
-import util
-
 
 def part1(input: str) -> int:
     disk_map = []
@@ -78,7 +76,3 @@ def part2(input: str) -> int:
         heapq.heappush(space_size_indicies[leftover_size], space_idx + file_size)
 
     return sum(i * c for i, c in enumerate(disk_map) if c != ".")
-
-
-if __name__ == "__main__":
-    util.run(2024, 9, part1, part2)

@@ -1,8 +1,6 @@
 import itertools
 import operator
 
-import util
-
 
 def to_int(wires, prefix) -> int:
     bin = sorted([(k, v) for k, v in wires.items() if k[0] == prefix], reverse=True)
@@ -134,7 +132,3 @@ def graphviz(gates):
     }}
     {"\n    ".join(edges)}
 }}""")
-
-
-if __name__ == "__main__":
-    util.run(2024, 24, part1, part2)

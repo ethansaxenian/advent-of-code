@@ -1,8 +1,6 @@
 import math
 from collections import Counter
 
-import util
-
 
 def part1(input: str) -> int:
     d = Counter(input.splitlines())
@@ -18,7 +16,3 @@ def part2(input: str) -> int:
     nums = [k for k, _ in sorted(d.items(), key=lambda kv: kv[1])[:3]]
 
     return math.prod(map(int, nums))
-
-
-if __name__ == "__main__":
-    util.run(2026, 1, part1, part2)

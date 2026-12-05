@@ -1,8 +1,6 @@
 import itertools
 from typing import cast
 
-import util
-
 
 def part1(input: str) -> int:
     points = (tuple(map(int, line.split(","))) for line in input.splitlines())
@@ -51,7 +49,3 @@ def part2(input: str) -> int:
                 m = area
 
     return m
-
-
-if __name__ == "__main__":
-    util.run(2025, 9, part1, part2)

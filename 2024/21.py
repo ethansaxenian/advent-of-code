@@ -3,8 +3,6 @@ import sys
 from collections import deque
 from functools import cache
 
-import util
-
 numeric_keypad = {
     "A": {"<": "0", "^": "3"},
     "0": {">": "A", "^": "2"},
@@ -88,7 +86,3 @@ def part2(input: str) -> int:
         num_presses = search(NUMERIC_KEYPAD, line, 26)
         n += num_presses * int(line[:-1])
     return n
-
-
-if __name__ == "__main__":
-    util.run(2024, 21, part1, part2)

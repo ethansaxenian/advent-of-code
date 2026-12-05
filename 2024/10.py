@@ -1,6 +1,3 @@
-import util
-
-
 def part1(input: str) -> int:
     trailheads = []
     grid = {}
@@ -66,7 +63,3 @@ def part2(input: str) -> int:
                     stack.append(new)
 
     return score
-
-
-if __name__ == "__main__":
-    util.run(2024, 10, part1, part2)

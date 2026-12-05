@@ -2,8 +2,6 @@ from collections import defaultdict
 
 import networkx as nx
 
-import util
-
 
 def part1(input: str) -> int:
     g = defaultdict(set)
@@ -38,7 +36,3 @@ def part2(input: str) -> str:
 
     lan_party = max(nx.find_cliques(G), key=len)
     return ",".join(sorted(lan_party))
-
-
-if __name__ == "__main__":
-    util.run(2024, 23, part1, part2)

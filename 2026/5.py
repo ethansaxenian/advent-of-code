@@ -1,8 +1,6 @@
 from collections import deque
 from collections.abc import Callable
 
-import util
-
 
 def parse(input: str) -> list[Callable[[int], int]]:
     buttons = []
@@ -67,7 +65,3 @@ def part2(input: str) -> int:
             q.append(v_next)
 
     return sum(seen)
-
-
-if __name__ == "__main__":
-    util.run(2026, 5, part1, part2)

@@ -1,6 +1,3 @@
-import util
-
-
 def part1(input: str) -> int:
     keys = []
     locks = []
@@ -27,7 +24,3 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     return -1
-
-
-if __name__ == "__main__":
-    util.run(2024, 25, part1, part2)

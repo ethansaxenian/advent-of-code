@@ -1,8 +1,6 @@
 import itertools
 from collections import defaultdict
 
-import util
-
 
 def part1(input: str) -> int:
     lines = input.splitlines()
@@ -63,7 +61,3 @@ def part2(input: str) -> int:
                 c -= dc
 
     return len(antinodes)
-
-
-if __name__ == "__main__":
-    util.run(2024, 8, part1, part2)

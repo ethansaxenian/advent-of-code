@@ -1,7 +1,5 @@
 import re
 
-import util
-
 
 def part1(input: str) -> int:
     *shapes, regions = input.split("\n\n")
@@ -19,7 +17,3 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     return 0
-
-
-if __name__ == "__main__":
-    util.run(2025, 12, part1, part2)

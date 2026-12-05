@@ -1,8 +1,6 @@
 from collections import defaultdict
 from functools import cache
 
-import util
-
 
 def part1(input: str) -> int:
     graph = {}
@@ -43,7 +41,3 @@ def part2(input: str) -> int:
         return sum(dfs(n, end) for n in graph[curr])
 
     return dfs("svr", "fft") * dfs("fft", "dac") * dfs("dac", "out")
-
-
-if __name__ == "__main__":
-    util.run(2025, 11, part1, part2)

@@ -1,8 +1,6 @@
 import heapq
 import math
 
-import util
-
 DIRS = [(0, 1), (-1, 0), (0, -1), (1, 0)]
 
 
@@ -102,7 +100,3 @@ def part2(input: str) -> int:
             heapq.heappush(stack, (p + 1000, pos, (ndr, ndc), vis))
 
     return -1
-
-
-if __name__ == "__main__":
-    util.run(2024, 16, part1, part2)

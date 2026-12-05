@@ -1,7 +1,5 @@
 import re
 
-import util
-
 
 def solve(a, b, prize) -> int:
     ax, ay = a
@@ -48,7 +46,3 @@ def part2(input: str) -> int:
         cost += solve(a, b, map(lambda p: p + 10000000000000, prize))
 
     return cost
-
-
-if __name__ == "__main__":
-    util.run(2024, 13, part1, part2)

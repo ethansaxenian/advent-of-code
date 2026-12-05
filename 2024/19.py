@@ -1,7 +1,5 @@
 from functools import cache
 
-import util
-
 
 def part1(input: str) -> int:
     lines = input.splitlines()
@@ -45,7 +43,3 @@ def part2(input: str) -> int:
         n += _dfs(design)
 
     return n
-
-
-if __name__ == "__main__":
-    util.run(2024, 19, part1, part2)

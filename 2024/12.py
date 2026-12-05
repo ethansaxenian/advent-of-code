@@ -1,6 +1,3 @@
-import util
-
-
 def search(start, grid) -> tuple[set[tuple[int, int]], int]:
     p = grid[start]
     stack = [start]
@@ -78,7 +75,3 @@ def part2(input: str) -> int:
         price += len(plot) * vertices
 
     return price
-
-
-if __name__ == "__main__":
-    util.run(2024, 12, part1, part2)

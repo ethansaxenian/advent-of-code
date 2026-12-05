@@ -1,7 +1,5 @@
 from collections.abc import Callable
 
-import util
-
 
 def unmultiply(x: int, y: int) -> int:
     if x % y:
@@ -60,7 +58,3 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     return calibrate(input.splitlines(), [unadd, unmultiply, unconcat])
-
-
-if __name__ == "__main__":
-    util.run(2024, 7, part1, part2)

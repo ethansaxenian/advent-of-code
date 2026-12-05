@@ -1,8 +1,6 @@
 import math
 import re
 
-import util
-
 
 def part1(input: str) -> int:
     s = 0
@@ -27,7 +25,3 @@ def part2(input: str) -> int:
             elif do:
                 s += math.prod(map(int, m.group(1, 2)))
     return s
-
-
-if __name__ == "__main__":
-    util.run(2024, 3, part1, part2)

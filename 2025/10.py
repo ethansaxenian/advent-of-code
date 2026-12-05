@@ -2,8 +2,6 @@ from collections import deque
 
 import z3
 
-import util
-
 
 def part1(input: str) -> int:
     res = 0
@@ -75,7 +73,3 @@ def part2(input: str) -> int:
             res += m[p].as_long()  # pyright: ignore
 
     return res
-
-
-if __name__ == "__main__":
-    util.run(2025, 10, part1, part2)

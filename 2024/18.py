@@ -1,8 +1,6 @@
 import sys
 from collections import deque
 
-import util
-
 H = W = 71
 L = 1024
 
@@ -67,7 +65,3 @@ def part2(input: str) -> str:
             hi = curr
 
     return f"{rest[lo][1]},{rest[lo][0]}"
-
-
-if __name__ == "__main__":
-    util.run(2024, 18, part1, part2)

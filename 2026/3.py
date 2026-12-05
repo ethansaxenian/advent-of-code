@@ -1,6 +1,3 @@
-import util
-
-
 def part1(input: str) -> int:
     grid = input.splitlines()
     rows = len(grid)
@@ -56,7 +53,3 @@ def part2(input: str) -> int:
                             n += 1
 
     return n
-
-
-if __name__ == "__main__":
-    util.run(2026, 3, part1, part2)

@@ -1,6 +1,3 @@
-import util
-
-
 def part1(input: str) -> int:
     lines = input.splitlines()
     start = None
@@ -79,7 +76,3 @@ def part2(input: str) -> int:
         grid[block] = m
 
     return x
-
-
-if __name__ == "__main__":
-    util.run(2024, 6, part1, part2)

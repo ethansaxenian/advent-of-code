@@ -2,8 +2,6 @@ import math
 from collections import Counter, defaultdict
 from functools import cache
 
-import util
-
 
 @cache
 def change(stone: int) -> list[int]:
@@ -42,7 +40,3 @@ def part2(input: str) -> int:
         stones = blink(stones)
 
     return sum(stones.values())
-
-
-if __name__ == "__main__":
-    util.run(2024, 11, part1, part2)

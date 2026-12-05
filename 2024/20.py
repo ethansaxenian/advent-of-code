@@ -1,8 +1,6 @@
 import itertools
 from collections import deque
 
-import util
-
 
 def race(maze, start, end):
     dists = {}
@@ -66,7 +64,3 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     return solve(input, 20)
-
-
-if __name__ == "__main__":
-    util.run(2024, 20, part1, part2)

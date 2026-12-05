@@ -1,7 +1,5 @@
 from collections import Counter
 
-import util
-
 waypoints = "roygbv"
 l = len(waypoints)
 
@@ -26,7 +24,3 @@ def part2(input: str) -> int:
         curr = n
 
     return d
-
-
-if __name__ == "__main__":
-    util.run(2026, 2, part1, part2)

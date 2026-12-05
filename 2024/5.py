@@ -1,8 +1,6 @@
 import functools
 import itertools
 
-import util
-
 
 def part1(input: str) -> int:
     lines = input.splitlines()
@@ -50,7 +48,3 @@ def part2(input: str) -> int:
         i += 1
 
     return s
-
-
-if __name__ == "__main__":
-    util.run(2024, 5, part1, part2)

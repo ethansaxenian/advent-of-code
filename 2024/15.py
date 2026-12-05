@@ -1,5 +1,3 @@
-import util
-
 move_map = {"<": (0, -1), "^": (-1, 0), ">": (0, 1), "v": (1, 0)}
 
 
@@ -111,7 +109,3 @@ def part2(input: str) -> int:
             fish = new_fish
 
     return sum(100 * r + c for (r, c), v in grid.items() if v == "[")
-
-
-if __name__ == "__main__":
-    util.run(2024, 15, part1, part2)

@@ -1,5 +1,3 @@
-import util
-
 DIRS = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 
@@ -44,7 +42,3 @@ def part2(input: str) -> int:
                 s += 1
 
     return s
-
-
-if __name__ == "__main__":
-    util.run(2024, 4, part1, part2)

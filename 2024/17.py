@@ -1,6 +1,3 @@
-import util
-
-
 def run(a: int, b: int, c: int, prog: list[int]) -> list[int]:
     out = []
     ip = 0
@@ -79,7 +76,3 @@ def part2(input: str) -> int:
         A += 1
 
     return A
-
-
-if __name__ == "__main__":
-    util.run(2024, 17, part1, part2)

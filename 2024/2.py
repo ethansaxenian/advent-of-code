@@ -1,7 +1,5 @@
 import itertools
 
-import util
-
 
 def is_safe(lst: list[int]) -> bool:
     if not (sorted(lst) == lst or sorted(lst, reverse=True) == lst):
@@ -31,7 +29,3 @@ def part2(input: str) -> int:
                 break
 
     return s
-
-
-if __name__ == "__main__":
-    util.run(2024, 2, part1, part2)

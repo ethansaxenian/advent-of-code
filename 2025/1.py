@@ -1,6 +1,3 @@
-import util
-
-
 def part1(input: str) -> int:
     ans = 0
     d = 50
@@ -35,7 +32,3 @@ def part2(input: str) -> int:
                 ans += 1
 
     return ans
-
-
-if __name__ == "__main__":
-    util.run(2025, 1, part1, part2)

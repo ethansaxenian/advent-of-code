@@ -5,8 +5,6 @@ from collections import defaultdict
 from functools import reduce
 from typing import cast
 
-import util
-
 type Point = tuple[int, int, int]
 
 
@@ -82,7 +80,3 @@ def part2(input: str) -> int:
             return a[0] * b[0]
 
     return -1
-
-
-if __name__ == "__main__":
-    util.run(2025, 8, part1, part2)

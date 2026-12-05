@@ -1,6 +1,5 @@
-from collections import defaultdict
-from util import util
 import re
+from collections import defaultdict
 
 puzzle_input = util.fetch_input(15)[0]
 

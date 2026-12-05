@@ -1,8 +1,6 @@
 import sys
 from collections import defaultdict, deque
 
-import util
-
 
 def new_secret(n):
     n ^= n * 64
@@ -42,7 +40,3 @@ def part2(input: str) -> int:
                 seen.add(s)
 
     return max(sequences.values())
-
-
-if __name__ == "__main__":
-    util.run(2024, 22, part1, part2)

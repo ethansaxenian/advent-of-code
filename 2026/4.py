@@ -1,6 +1,3 @@
-import util
-
-
 def get_instruction_length(barcode: str) -> int:
     """
     For each possible instruction length n, split the barcode into substrings s_0, s_1, ..., s_k of that length.
@@ -44,7 +41,3 @@ def part1(input: str) -> int:
 
 def part2(input: str) -> int:
     return get_instruction_length(input.replace("\n", ""))
-
-
-if __name__ == "__main__":
-    util.run(2026, 4, part1, part2)

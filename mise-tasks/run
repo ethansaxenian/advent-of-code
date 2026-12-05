@@ -19,7 +19,7 @@ language = file.suffix[1:]
 
 match language:
     case "py" | "ts":
-        year = file.parent
+        year = str(file.parent)
         day = file.stem
     case _:
         raise ValueError("unsupported language")
@@ -27,9 +27,12 @@ match language:
 
 match language:
     case "py":
-        args = ["uv", "run", "-m", f"{year}.{day}", "--part", part]
-        if test:
-            args.append("--test")
-        subprocess.run(args, check=False)
+        args = ["uv", "run", "-m", "runner"]
     case "ts":
-        subprocess.run(["npx", "tsx", file], check=False)
+        args = ["npx", "tsx", "runner/main.ts"]
+
+args.extend([year, day, "--part", part])
+if test:
+    args.append("--test")
+
+subprocess.run(args, check=False)

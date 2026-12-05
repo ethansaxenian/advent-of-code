@@ -1,6 +1,5 @@
-import { run } from "@util";
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   const lines = input.split("\n");
   const ops = new Map<number, string>();
   const totals = new Map<number, number>();
@@ -35,7 +34,7 @@ async function part1(input: string): Promise<number> {
   return Array.from(totals.values()).reduce((acc, val) => acc + val, 0);
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   const lines = input.split("\n");
 
   const ops = new Map<number, string>();
@@ -97,4 +96,3 @@ async function part2(input: string): Promise<number> {
   return total + currTotal;
 }
 
-run(6, 2025, part1, part2);

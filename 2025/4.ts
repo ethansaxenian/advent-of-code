@@ -1,4 +1,3 @@
-import { run } from "@util";
 
 const directions = [
   [-1, 0],
@@ -22,7 +21,7 @@ function neighbors(roll: string, g: Map<string, string>): number {
   return n;
 }
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   const g = new Map<string, string>();
   const rolls = new Set<string>();
   input.split("\n").forEach((row, r) => {
@@ -43,7 +42,7 @@ async function part1(input: string): Promise<number> {
   return n;
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   let g = new Map<string, string>();
   const rolls = new Set<string>();
   input.split("\n").forEach((row, r) => {
@@ -77,4 +76,3 @@ async function part2(input: string): Promise<number> {
   return total;
 }
 
-run(4, 2025, part1, part2);

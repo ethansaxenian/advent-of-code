@@ -1,6 +1,5 @@
-import { run } from "@util";
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   const parts = input.split("\n\n");
   const ranges = parts[0]
     .split("\n")
@@ -18,7 +17,7 @@ async function part1(input: string): Promise<number> {
   return n;
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   const ranges = input
     .split("\n\n")[0]
     .split("\n")
@@ -37,4 +36,3 @@ async function part2(input: string): Promise<number> {
   return n;
 }
 
-run(5, 2025, part1, part2);

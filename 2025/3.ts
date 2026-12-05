@@ -1,4 +1,3 @@
-import { run } from "@util";
 
 function joltage(battery: number[], size: number): number {
   if (size === 0) {
@@ -12,7 +11,7 @@ function joltage(battery: number[], size: number): number {
   return next * 10 ** (size - 1) + joltage(remaining, --size);
 }
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   let j = 0;
 
   for (const line of input.split("\n")) {
@@ -23,7 +22,7 @@ async function part1(input: string): Promise<number> {
   return j;
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   let j = 0;
   for (const line of input.split("\n")) {
     let battery = line.split("").map(Number);
@@ -32,4 +31,3 @@ async function part2(input: string): Promise<number> {
   return j;
 }
 
-run(3, 2025, part1, part2);

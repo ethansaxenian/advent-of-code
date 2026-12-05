@@ -1,6 +1,5 @@
-import { run } from "@util";
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   const lines = input
     .replace(/R/g, "")
     .replace(/L/g, "-")
@@ -20,7 +19,7 @@ async function part1(input: string): Promise<number> {
   return ans;
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   const lines = input
     .replace(/R/g, "")
     .replace(/L/g, "-")
@@ -42,4 +41,3 @@ async function part2(input: string): Promise<number> {
   return ans;
 }
 
-run(1, 2025, part1, part2);

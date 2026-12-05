@@ -1,6 +1,5 @@
-import { run } from "@util";
 
-async function part1(input: string): Promise<number> {
+export async function part1(input: string): Promise<number> {
   const grid = input.split("\n").map((line) => line.split(""));
 
   let splits = 0;
@@ -35,7 +34,7 @@ async function part1(input: string): Promise<number> {
   return splits;
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   const grid = input.split("\n").map((line) => line.split(""));
 
   const memo = new Map<string, number>();
@@ -69,4 +68,3 @@ async function part2(input: string): Promise<number> {
   return dfs(1, grid[0].indexOf("S"));
 }
 
-run(7, 2025, part1, part2);

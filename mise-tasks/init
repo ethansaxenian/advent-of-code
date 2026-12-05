@@ -19,9 +19,7 @@ function init_python {
     exit 0
   fi
 
-  echo "import util
-
-
+  cat > "$file" <<EOF
 def part1(input: str) -> int:
     for line in input.splitlines():
         pass
@@ -30,10 +28,7 @@ def part1(input: str) -> int:
 def part2(input: str) -> int:
     for line in input.splitlines():
         pass
-
-
-if __name__ == \"__main__\":
-    util.run(${year}, ${day}, part1, part2)" > "$file"
+EOF
 }
 
 function init_typescript {
@@ -42,18 +37,15 @@ function init_typescript {
     echo "Day ${day} already exists"
     exit 0
   fi
-
-  echo "import { run } from \"./util\";
-
-async function part1(input: string): Promise<number> {
+  cat > "$file" <<EOF
+export async function part1(input: string): Promise<number> {
   return 0
 }
 
-async function part2(input: string): Promise<number> {
+export async function part2(input: string): Promise<number> {
   return 0
 }
-
-run(${day}, ${year}, part1, part2);" > "$file"
+EOF
 }
 
 case "$language" in

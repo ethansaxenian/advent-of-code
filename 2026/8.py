@@ -16,9 +16,9 @@ def quadratic_formula(*, a: int, b: int, c: int) -> tuple[float, float]:
     )
 
 
-def steps_for_min_seed_length(seed: str, length: int) -> int:
+def num_steps_for_seed_length(base_seed: str, length: int) -> int:
     """
-    Return the minimum number of steps needed to generate a seed s with len(s) > length.
+    Return the minimum number of steps needed to generate a seed with len(seed) > length.
 
     len(seed) + 1 + 2 + 3 + ... + n = len(seed) + ((n^2 + n) // 2)
     length < len(seed) ((n^2 + n) // 2)
@@ -31,7 +31,7 @@ def steps_for_min_seed_length(seed: str, length: int) -> int:
             quadratic_formula(
                 a=1,
                 b=1,
-                c=-2 * (length - len(seed)),
+                c=-2 * (length - len(base_seed)),
             )
         )
     )
@@ -50,14 +50,14 @@ def gen_seed(base_seed: str, n: int) -> str:
 
 def part_for_step(seed: str, n: int) -> str:
     """
-    Return the part of the seed appended by the algorithm on the nth step
+    Return the part of the seed that would be appended by the algorithm on the nth step.
     """
     return seed[2 * n - 2 : n - 2 : -1]
 
 
 def start_index_for_part(base_seed: str, n: int) -> int:
     """
-    Return the index of the part of the seed that would be generated after n steps.
+    Return the leftmost index of the part of the seed that would be generated after n steps.
     """
     return len(base_seed) + ((n - 1) * (n - 1 + 1)) // 2
 
@@ -65,7 +65,7 @@ def start_index_for_part(base_seed: str, n: int) -> int:
 def part1(input: str) -> str:
     seed, password_start, password_length = parse(input)
 
-    steps = steps_for_min_seed_length(seed, password_start + password_length)
+    steps = num_steps_for_seed_length(seed, password_start + password_length)
     seed = gen_seed(seed, steps)
 
     assert len(seed) > password_start + password_length
@@ -78,18 +78,18 @@ def part2(input: str) -> str:
     password_start += 100000000000000
 
     # How many steps do we need to generate a seed long enough to contain the password?
-    full_steps = steps_for_min_seed_length(seed, password_start + password_length)
+    full_steps = num_steps_for_seed_length(seed, password_start + password_length)
 
     # How many steps do we need to generate a seed long enough to contain the part which is added by the last step (full_steps)?
-    min_steps = steps_for_min_seed_length(seed, 2 * full_steps - 1)
+    min_steps = num_steps_for_seed_length(seed, 2 * full_steps - 1)
 
     # Generate this minimum seed.
     min_seed = gen_seed(seed, min_steps)
 
     # Grab the appended parts of the full seed (starting from the last one)
-    # until we have enough to contain our password.
+    # until we know we have our password.
     password_part = ""
-    start_index = 0
+    start_index = password_start
     for i in range(full_steps):
         password_part = part_for_step(min_seed, full_steps - i) + password_part
         start_index = start_index_for_part(seed, full_steps - i)

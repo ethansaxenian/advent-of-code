@@ -46,7 +46,7 @@ def parse_cli() -> Args:
     return cast(Args, parser.parse_args())
 
 
-def fetch_input(day: int, year: int) -> str:
+def fetch_input(*, year: int, day: int) -> str:
     input_dir = Path(PROJECT_ROOT / str(year) / "input")
     input_dir.mkdir(exist_ok=True)
 
@@ -74,7 +74,7 @@ def fetch_input(day: int, year: int) -> str:
     return puzzle_input.strip()
 
 
-def load_solver(year: int, day: int) -> Solver:
+def load_solver(*, year: int, day: int) -> Solver:
     solution_path = PROJECT_ROOT / str(year) / f"{day}.py"
 
     if not solution_path.exists():
@@ -100,14 +100,14 @@ def load_solver(year: int, day: int) -> Solver:
 if __name__ == "__main__":
     args = parse_cli()
 
-    solution = load_solver(args.year, args.day)
+    solution = load_solver(year=args.year, day=args.day)
 
     func = solution.part1 if args.part == 1 else solution.part2
 
     if args.test:
         input = sys.stdin.read()
     else:
-        input = fetch_input(args.day, args.year)
+        input = fetch_input(year=args.year, day=args.day)
 
     start = time.perf_counter_ns()
     answer = func(input)

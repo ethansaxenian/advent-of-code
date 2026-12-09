@@ -1,3 +1,19 @@
 [tools]
 python = "latest"
 node = "latest"
+uv = "latest"
+
+[tasks.repl]
+raw = true
+usage = '''
+arg "<year>"
+arg "<day>"
+'''
+run = '''
+set -euo pipefail
+
+year=${usage_year?}
+day=${usage_day?}
+
+uv run python -i -c "from runner.__main__ import fetch_input; input = fetch_input(year=${year}, day=${day})"
+'''

@@ -1,9 +1,4 @@
-import sys
-from collections import defaultdict
 from collections.abc import Generator
-from typing import cast
-
-# sys.setrecursionlimit(20_000)
 
 type Coord = tuple[int, int]
 type Grid = dict[Coord, str]
@@ -98,18 +93,6 @@ def measure(grid: Grid) -> int:
         "J": 13,
     }
     return sum(times[tile] * (1 + r + 1000 * c) for (r, c), tile in grid.items())
-
-
-def print_grid(grid: Grid):
-    max_r, max_c = 0, 0
-    for r, c in grid:
-        max_r = max(max_r, r)
-        max_c = max(max_c, c)
-
-    for r in range(max_r + 1):
-        for c in range(max_c + 1):
-            print(grid[(r, c)], end="")
-        print()
 
 
 def part1(input: str) -> int:
